@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Tech Trick | متجر الألعاب</title>
+<meta name="claude:search" content="Tech Trick: متجر ألعاب بتصميم لانشر داكن. شريط سلاسل بصور، بانر كبير، صفوف أفقية لكل سلسلة، قسم ألعاب متنوعة بترتيب أبجدي وفلتر حجم، وهارد مرسوم يمتلئ بأغلفة الألعاب حسب مساحة هاردك، ثم إرسال الطلب على واتساب.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#000;--p1:#0f0f10;--p2:#1a1a1c;--line:#2d2d30;--ink:#f3f3f4;--mute:#a3a3aa;--red:#e5484d;--gold:#ffc24b;--ok:#2fc67a;--hh:92px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(var(--hh) + 12px);scroll-behavior:smooth;background:#000}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.in{max-width:1500px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:14px}
+.logo{height:70px;width:auto;filter:drop-shadow(0 0 14px rgba(229,72,77,.5))}
+#q{flex:1;min-width:0;background:var(--p1);color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:11px 20px;font:inherit}
+.sbtn{flex:none;background:var(--p2);border:1.5px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:700;transition:border-color .2s}
+.sbtn:hover{border-color:var(--red)}
+#st{color:var(--mute);font-size:14px;white-space:nowrap}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--p1);border:1.5px solid var(--line);padding:4px 14px;border-radius:99px;transition:all .2s}
+.chip:hover{border-color:var(--red)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.layout{max-width:1500px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
+#main{min-width:0}
+.stripw{position:relative;margin-bottom:12px;min-width:0}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;max-width:100%;scroll-snap-type:x proximity;scrollbar-width:none}
+.tile{flex:none;position:relative;width:138px;height:80px;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);scroll-snap-align:start;color:#fff;background:var(--p2);transition:transform .2s,border-color .2s,box-shadow .2s}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.75);transition:transform .4s}
+.tile:hover{transform:translateY(-3px);border-color:var(--red)}.tile:hover img{transform:scale(1.1)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),transparent 72%)}
+.tile b{position:absolute;z-index:2;inset:auto 8px 6px;font:400 15px/1.15 Lalezar,Tajawal,sans-serif;text-align:start;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile em{position:absolute;z-index:2;top:6px;inset-inline-end:6px;font-style:normal;font-size:12px;font-weight:700;background:rgba(0,0,0,.65);border-radius:99px;padding:0 8px;line-height:20px}
+.tile.on{border-color:var(--red);box-shadow:0 0 0 2px rgba(229,72,77,.4)}
+.tile.all{background:linear-gradient(135deg,var(--red),#6d1a1d);display:flex;align-items:center;justify-content:center;font-weight:700;width:116px}
+.tile.all::after{display:none}
+.sarr{position:absolute;top:34px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.85);border:1px solid var(--line);font-size:20px;line-height:1;display:none}
+.sarr.s{inset-inline-start:0}.sarr.e{inset-inline-end:0}
+@media (hover:hover){.strip{padding-inline:30px}.sarr{display:block}.sarr:hover{border-color:var(--red)}}
+.ban{position:relative;min-height:clamp(270px,40vh,380px);border-radius:18px;overflow:hidden;border:1px solid var(--line);isolation:isolate;display:flex;align-items:flex-end}
+.bl{position:absolute;inset:0;filter:blur(26px) brightness(.5) saturate(1.2);transform:scale(1.25);opacity:0;transition:opacity .7s;z-index:-2}
+.bl.on{opacity:1}
+.ban::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,rgba(0,0,0,.9) 15%,rgba(0,0,0,.3) 62%,transparent),linear-gradient(to top,rgba(0,0,0,.8),transparent 55%)}
+.bc{padding:24px;display:flex;gap:22px;align-items:flex-end;justify-content:space-between;width:100%}
+.bc.sw{animation:fade .5s}
+.bt{max-width:560px}
+.btag{display:inline-block;background:var(--red);padding:1px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.bn{font:400 clamp(30px,5vw,56px)/1.08 Lalezar,sans-serif;margin:8px 0;direction:ltr;text-align:right}
+.bm{color:var(--mute);margin:0 0 14px}.bm b{color:var(--gold)}
+.bb{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:11px 24px;border-radius:12px;font-weight:700;background:var(--red);color:#fff;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.96)}.btn.ghost{background:rgba(255,255,255,.14)}
+.btn.on,.big.on{background:var(--ok)}
+.btn:disabled,.big:disabled{background:#333;color:var(--mute);cursor:not-allowed}
+.bimg{width:min(300px,34%);flex:none;transform:rotate(-3deg);border-radius:12px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.15)}
+.dots{position:absolute;top:14px;inset-inline-start:16px;display:flex;gap:6px;z-index:2}
+.dots i{width:24px;height:4px;border-radius:9px;background:rgba(255,255,255,.3);cursor:pointer;transition:background .3s}
+.dots i.on{background:var(--red)}
+.rowx{margin:26px 0 0;scroll-margin-top:calc(var(--hh) + 12px)}
+.rb{min-height:250px}.rb.ok{min-height:0}
+#rows .rowx:last-child{min-height:100vh}
+.rh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rh h2{margin:0;font:400 26px Lalezar,sans-serif}
+.rh em{font-style:normal;font-size:12px;font-weight:700;padding:0 9px;line-height:22px;border-radius:99px;background:rgba(255,255,255,.1);color:var(--mute)}
+.ar{margin-inline-start:auto;display:flex;gap:6px}
+.ar button{width:36px;height:36px;border-radius:50%;background:var(--p2);border:1px solid var(--line);font-size:20px;line-height:1}
+.ar button:hover{border-color:var(--red)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 14px;scrollbar-width:thin}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.rgrid .card{width:auto}
+.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
+.szf{display:flex;gap:8px;flex-wrap:wrap}
+.bsort{background:var(--p1);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;font:inherit}
+.bc2{color:var(--mute);font-size:14px;margin-inline-start:auto}
+.az{direction:ltr;position:sticky;top:calc(var(--hh) + 4px);z-index:6;display:flex;gap:4px;flex-wrap:wrap;padding:8px;background:rgba(0,0,0,.93);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.az[hidden]{display:none}
+.az button{min-width:30px;height:30px;border-radius:8px;background:var(--p2);font-weight:700;font-size:13px;transition:background .15s}
+.az button:hover{background:var(--red)}
+.lg{content-visibility:auto;contain-intrinsic-size:auto 560px;scroll-margin-top:calc(var(--hh) + 70px)}
+.lh{margin:16px 0 8px;font:400 30px/1 Lalezar,sans-serif;color:var(--red)}
+.count{color:var(--mute);margin:20px 0 10px;font-size:14px}
+.card{position:relative;flex:none;width:250px;scroll-snap-align:start;background:var(--p1);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s,opacity .25s}
+.card:hover,.card:focus-visible{transform:translateY(-5px);border-color:var(--red);box-shadow:0 14px 34px rgba(229,72,77,.22)}
+.card.in{border-color:var(--ok)}
+.card.nofit{opacity:.55}.card.nofit .nf{opacity:1}
+.cv{position:relative;aspect-ratio:460/215;overflow:hidden;display:flex;align-items:flex-end;padding:10px;font:400 28px Lalezar,sans-serif;direction:ltr;color:#fff}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .cv img{transform:scale(1.08)}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 55%)}
+.sz{position:absolute;z-index:2;top:8px;inset-inline-end:8px;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 10px rgba(0,0,0,.4);padding:1px 11px 2px;border-radius:99px;font:400 15px/1.35 Lalezar,Tajawal,sans-serif;letter-spacing:.3px;color:#fff}
+.view,.nf{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;opacity:0;transition:opacity .25s}
+.view{background:rgba(0,0,0,.45)}.card:hover .view{opacity:1}
+.nf{background:rgba(0,0,0,.6);color:var(--red)}
+.cb{padding:11px 13px 13px;display:flex;flex-direction:column;flex:1}
+.nm{font-weight:700;direction:ltr;text-align:right;line-height:1.35;min-height:2.7em}
+.pr{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.pr b{color:var(--gold);font-size:18px}
+.ad{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;line-height:1;transition:transform .15s,background .2s}
+.ad:active{transform:scale(.88)}.ad.on{background:var(--ok)}
+.more{display:block;margin:20px auto;padding:10px 28px;border-radius:10px;background:var(--p2);border:1.5px solid var(--line)}
+.empty{color:var(--mute);text-align:center;padding:24px 0;grid-column:1/-1}
+.drive{position:sticky;top:calc(var(--hh) + 12px);background:var(--p1);border:1px solid var(--line);border-radius:18px;max-height:calc(100vh - var(--hh) - 28px);overflow:auto;display:flex;flex-direction:column}
+.dhead{padding:14px 16px;border-bottom:1px solid var(--line)}
+.dttl{display:flex;align-items:center;gap:8px;font-weight:700}
+.led{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blink 1.8s infinite}
+.hdd{display:flex;height:46px;margin:10px 0 8px;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(115deg,#141416 0 8px,#1a1a1c 8px 16px);border:1px solid #3a3a3e;box-shadow:inset 0 2px 8px #000}
+.hdd.over{border-color:var(--red);box-shadow:0 0 0 2px rgba(229,72,77,.45)}
+.seg{height:100%;flex:none;border-inline-end:2px solid #000;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.dsum{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}.dsum b{color:var(--ink)}
+.dbody{padding:12px 16px 16px;display:grid;gap:12px}
+.dk{display:flex;gap:8px;flex-wrap:wrap}
+.cus{display:grid;gap:6px}.cus[hidden]{display:none}.cr{display:flex;gap:8px}
+.cr input,.cr select{background:var(--p2);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}.cr input{flex:1;min-width:0}.cus small{color:var(--mute);font-size:13px}
+.cl{max-height:230px;overflow:auto}
+.crow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);animation:fade .25s both}
+.crow .cv{width:70px;flex:none;font-size:12px;padding:4px;border-radius:7px}
+.crow .i{flex:1;min-width:0}.crow b{display:block;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.crow small{color:var(--mute)}
+.rm{background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:2px 9px;font-size:13px}
+.tot{display:flex;justify-content:space-between;font-weight:700}
+#cname{background:var(--p2);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit}
+.send{background:#1fa95f;color:#fff;padding:13px;border-radius:12px;font-weight:700;font-size:17px}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.fly{position:fixed;z-index:60;border-radius:12px;background-size:cover;pointer-events:none;transition:transform .65s cubic-bezier(.5,0,.8,.4),opacity .65s}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--p2);border:1px solid var(--line);padding:8px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:all .3s;z-index:70;max-width:92vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;width:min(780px,95vw);max-height:92vh;background:var(--p1);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.x{position:absolute;z-index:5;top:10px;inset-inline-start:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.7);font-size:22px;line-height:1}
+.dh{position:relative}.dh .cv{font-size:48px;padding:0}
+.dt{position:absolute;z-index:3;bottom:14px;inset-inline:18px;margin:0;font:400 clamp(24px,5vw,38px)/1.15 Lalezar,sans-serif;direction:ltr;text-align:right;text-shadow:0 2px 12px #000}
+.db{padding:16px 20px 20px;display:grid;gap:16px}
+.bx{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bx div{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.bx b{display:block;font:400 22px Lalezar,sans-serif;color:var(--gold)}.bx span{color:var(--mute);font-size:13px}
+.mt{height:10px;border-radius:99px;background:var(--p2);overflow:hidden}
+.mt i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--ok),var(--gold));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.ml{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:6px}
+.rel{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.rel button{flex:none;width:150px;text-align:right;background:var(--p2);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .2s,border-color .2s}
+.rel button:hover{transform:translateY(-3px);border-color:var(--red)}
+.rel .cv{font-size:16px;padding:6px}
+.rel small{display:block;padding:4px 8px;direction:ltr;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h3{margin:0 0 8px;font-size:16px;color:var(--mute)}
+.act{display:flex;gap:10px;align-items:center}
+.big{flex:1;background:var(--red);color:#fff;padding:13px;border-radius:12px;font-weight:700;font-size:17px}
+.nv{width:46px;height:46px;border-radius:12px;background:var(--p2);border:1px solid var(--line);font-size:20px}
+.ch{position:relative;padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.ch h2{margin:0;font:400 26px Lalezar,sans-serif}.cx{position:static}
+.sdb{padding:14px 18px 18px;display:grid;gap:12px}
+#sq{background:var(--p2);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sgrid .tile{width:auto;height:92px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr);padding-bottom:170px}
+ .drive{position:fixed;inset:auto 0 0 0;max-height:88vh;border-radius:18px 18px 0 0;z-index:30;transform:translateY(calc(100% - 146px));transition:transform .4s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px);border-bottom:0}
+ .drive.open{transform:none}.dhead{cursor:pointer}
+ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+ #st,.bimg{display:none}.logo{height:54px}.in{gap:10px;padding:6px 12px}.sbtn{padding:9px 14px}.tile{width:118px;height:72px}
+ .card{width:200px}.cv{font-size:22px}.sz{font-size:13.5px;padding:1px 9px 2px}.nm{font-size:14px}.bc{padding:18px}.rgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="in"><img class="logo" id="logo" src="logo.png" alt="Tech Trick"><input type="search" id="q" placeholder="ابحث عن لعبة..." aria-label="ابحث عن لعبة"><button class="sbtn" id="sbtn">السلاسل ▾</button><span id="st"></span></div>
+</header>
+
+<div class="layout">
+  <main id="main">
+    <div class="stripw" id="stripw"><button class="sarr s" data-ss="1" aria-label="السابق">›</button><nav class="strip" id="strip" aria-label="السلاسل"></nav><button class="sarr e" data-ss="-1" aria-label="التالي">‹</button></div>
+    <section class="ban" id="ban"><div class="bl"></div><div class="bl"></div><div class="dots" id="dots"></div><div class="bc" id="bc"></div></section>
+    <div id="rows"></div>
+    <div id="res" hidden><div class="count" id="rc"></div><div class="rgrid" id="rg"></div><button class="more" id="rmore" hidden>عرض المزيد</button></div>
+  </main>
+
+  <aside class="drive" id="drive">
+    <div class="dhead" id="dhead">
+      <div class="dttl"><span class="led"></span>هاردك <b id="dname"></b></div>
+      <div class="hdd" id="hdd"></div>
+      <div class="dsum" id="dsum"></div>
+    </div>
+    <div class="dbody">
+      <div class="dk" id="dk"></div>
+      <div class="cus" id="cus" hidden><div class="cr"><input type="number" id="cv" min="0" step="any" inputmode="decimal" placeholder="اكتب المساحة" aria-label="المساحة المتاحة"><select id="cu" aria-label="الوحدة"><option value="1">جيجا</option><option value="1024">تيرا</option></select></div><small>اكتب المساحة الفاضية على هاردك زي ما بتظهر في ويندوز.</small></div>
+      <div class="cl" id="cl"></div>
+      <div class="tot"><span>الحجم</span><span id="tSize"></span></div>
+      <div class="tot"><span>السعر</span><span id="tPrice"></span></div>
+      <input type="text" id="cname" placeholder="اسمك (اختياري)" aria-label="اسمك">
+      <button class="send" id="send">تأكيد وإرسال على واتساب</button>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dd"><div id="ddb"></div></dialog>
+<dialog id="sd"><div class="ch"><h2>كل السلاسل</h2><button class="x cx" data-close aria-label="إغلاق">×</button></div><div class="sdb"><input type="search" id="sq" placeholder="ابحث عن سلسلة..." aria-label="ابحث عن سلسلة"><div class="sgrid" id="sg"></div></div></dialog>
+
+<script>
+
+var WA_NUMBER="",CURRENCY="ج",PRICE_PER_GB=1;
+var GAMES=[["A Plague Tale - Innocence",41.5,"A Plague Tale",null,"a-plague-tale-innocence"],["A Plague Tale - Requiem",47.2,"A Plague Tale",null,"a-plague-tale-requiem"],["Resonance - A Plague Tale Legacy",76.1,"A Plague Tale",null,"resonance-a-plague-tale-legacy"],["Alan Wake 2",86.7,"Alan Wake",null,"alan-wake-2"],["Alan Wake Remastered",21.8,"Alan Wake",null,"alan-wake-remastered"],["Assassin Creed Black Flag Resynced",66.8,"Assassin's Creed",null,"assassin-creed-black-flag-resynced"],["Assassin Creed Mirage",41,"Assassin's Creed",null,"assassin-creed-mirage"],["Assassin Creed Shadows",155.7,"Assassin's Creed",null,"assassin-creed-shadows"],["Assassin's Creed - Unity",45.2,"Assassin's Creed",null,"assassin-s-creed-unity"],["Assassin's Creed 3 - Remastered",43.8,"Assassin's Creed",null,"assassin-s-creed-3-remastered"],["Assassin's Creed Brotherhood",8,"Assassin's Creed",null,"assassin-s-creed-brotherhood"],["Assassin's Creed Chronicles - Trilogy",11,"Assassin's Creed",null,"assassin-s-creed-chronicles-trilogy"],["Assassin's Creed Liberation HD",2.5,"Assassin's Creed",null,"assassin-s-creed-liberation-hd"],["Assassin's Creed Origins",68.9,"Assassin's Creed",null,"assassin-s-creed-origins"],["Assassin's Creed Rogue",12.7,"Assassin's Creed",null,"assassin-s-creed-rogue"],["Assassins Creed II",6.8,"Assassin's Creed",null,"assassins-creed-ii"],["Assassins Creed III",10.2,"Assassin's Creed",null,"assassins-creed-iii"],["Assassins Creed IV Black Flag",18.1,"Assassin's Creed",null,"assassins-creed-iv-black-flag"],["Assassins Creed Odyssey",90.7,"Assassin's Creed",null,"assassins-creed-odyssey"],["Assassins Creed Revelations",8.7,"Assassin's Creed",null,"assassins-creed-revelations"],["Assassins Creed Syndicate",41.9,"Assassin's Creed",null,"assassins-creed-syndicate"],["Assassins Creed Valhalla",62.6,"Assassin's Creed",null,"assassins-creed-valhalla"],["Batman - Arkham Knight",52.1,"Batman",null,"batman-arkham-knight"],["Batman - The Telltale Series",12.5,"Batman",null,"batman-the-telltale-series"],["Batman Arkham Asylum",5.7,"Batman",null,"batman-arkham-asylum"],["Batman Arkham City Complete Edition",16.9,"Batman",null,"batman-arkham-city-complete-edition"],["Batman Arkham Origins",18.4,"Batman",null,"batman-arkham-origins"],["Lego batman legacy of the dark knight",39.4,"Batman",null,"lego-batman-legacy-of-the-dark-knight"],["Battlefield 1",49.8,"Battlefield",null,"battlefield-1"],["Battlefield 3",12.4,"Battlefield",null,"battlefield-3"],["Battlefield 4",28.3,"Battlefield",null,"battlefield-4"],["Battlefield 6",102.4,"Battlefield",null,"battlefield-6"],["Battlefield Hardline",37.4,"Battlefield",null,"battlefield-hardline"],["Battlefield V",50.1,"Battlefield",null,"battlefield-v"],["Call of Duty - Black Ops 2",22.2,"Call of Duty",null,"call-of-duty-black-ops-2"],["Call Of Duty - Black Ops Cold War",84.7,"Call of Duty",null,"call-of-duty-black-ops-cold-war"],["Call of Duty - Modern Warfare 4",75.5,"Call of Duty",null,"call-of-duty-modern-warfare-4"],["Call of Duty Advanced Warfare",45.2,"Call of Duty",null,"call-of-duty-advanced-warfare"],["Call of Duty Black Ops 6",48.9,"Call of Duty",null,"call-of-duty-black-ops-6"],["Call of Duty Ghosts",32.3,"Call of Duty",null,"call-of-duty-ghosts"],["Call of Duty Infinite Warfare",61.6,"Call of Duty",null,"call-of-duty-infinite-warfare"],["Call of Duty Modern Warfare (2019)",94.4,"Call of Duty",null,"call-of-duty-modern-warfare-2019"],["Call of Duty Modern Warfare 1",6.3,"Call of Duty",null,"call-of-duty-modern-warfare-1"],["Call of Duty Modern Warfare 2",11.2,"Call of Duty",null,"call-of-duty-modern-warfare-2"],["Call of Duty Modern Warfare 2 CR",64.8,"Call of Duty",null,"call-of-duty-modern-warfare-2-cr"],["Call of Duty Modern Warfare 3",13.9,"Call of Duty",null,"call-of-duty-modern-warfare-3"],["Call Of Duty Modern Warfare 4",6.4,"Call of Duty",null,"call-of-duty-modern-warfare-4-2"],["Call of Duty Modern Warfare II (2022)",34.8,"Call of Duty",null,"call-of-duty-modern-warfare-ii-2022"],["Call of Duty Modern Warfare III",48.3,"Call of Duty",null,"call-of-duty-modern-warfare-iii"],["Call of Duty Vanguard",81.2,"Call of Duty",null,"call-of-duty-vanguard"],["Call of Duty World at War",6.8,"Call of Duty",null,"call-of-duty-world-at-war"],["Call of Duty WWII",41.7,"Call of Duty",null,"call-of-duty-wwii"],["Call of Duty- Black Ops 1",7.8,"Call of Duty",null,"call-of-duty-black-ops-1"],["Call of Duty- Black Ops 3",55.5,"Call of Duty",null,"call-of-duty-black-ops-3"],["Call of Juarez",2.8,"Call of Duty",null,"call-of-juarez"],["Call of the Sea",12.7,"Call of Duty",null,"call-of-the-sea"],["CONTROL - Ultimate Edition",42.3,"CONTROL",null,"control-ultimate-edition"],["Control Resonant",100,"CONTROL",null,"control-resonant"],["Crash Bandicoot 4",23.2,"CRASH",null,"crash-bandicoot-4"],["Crash Bandicoot N. Sane Trilogy",29.1,"CRASH",null,"crash-bandicoot-n-sane-trilogy"],["CTR NitroFueled Port",24,"CRASH",null,"ctr-nitrofueled-port"],["Darksiders - Genesis",10.3,"Darksiders",null,"Darksiders - Genesis"],["Darksiders - Warmastered Edition",22.6,"Darksiders",null,"darksiders-warmastered-edition"],["Darksiders 2",5.5,"Darksiders",null,"darksiders-2"],["Darksiders 3",18.7,"Darksiders",null,"darksiders-3"],["Dead Rising 2",6.4,"Dead Rising",null,"dead-rising-2"],["Dead Rising 3",23.1,"Dead Rising",null,"dead-rising-3"],["DEAD SPACE",7.4,"Dead Space",null,"dead-space"],["Dead Space 3",11.1,"Dead Space",null,"dead-space-3"],["Devil May Cry 4",7.4,"Devil May Cry",null,"devil-may-cry-4"],["Devil May Cry 5 Deluxe Edition",37.4,"Devil May Cry",null,"devil-may-cry-5-deluxe-edition"],["Dishonored - GotY Edition",12,"Dishonored",null,"dishonored-goty-edition"],["Dishonored 2",40.6,"Dishonored",null,"dishonored-2"],["DOOM",45.4,"DOOM",null,"doom"],["DOOM Eternal",40.7,"DOOM",null,"doom-eternal"],["Dragon Ball FighterZ",6.1,"Dragonball",null,"dragon-ball-fighterz"],["Dragon Ball Sparking ZERO",28.1,"Dragonball",null,"dragon-ball-sparking-zero"],["Dragon Ball Xenoverse 2",36.9,"Dragonball",null,"dragon-ball-xenoverse-2"],["Dragon Ball Z - Kakarot",38.4,"Dragonball",null,"dragon-ball-z-kakarot"],["Dragonball Xenoverse",18.9,"Dragonball",null,"dragonball-xenoverse"],["Dying Light",23.8,"Dying Light",null,"dying-light"],["Dying Light 2 Stay Human",44.7,"Dying Light",null,"dying-light-2-stay-human"],["Dying Light The Beast",65.1,"Dying Light",null,"dying-light-the-beast"],["Far Cry 3",9.4,"Far Cry",null,"far-cry-3"],["Far Cry 5",28.7,"Far Cry",null,"far-cry-5"],["Far Cry 6",77.1,"Far Cry",null,"far-cry-6"],["Far Cry New Dawn",19.5,"Far Cry",null,"far-cry-new-dawn"],["Far Cry Primal",16.5,"Far Cry",null,"far-cry-primal"],["EA SPORTS FC 24",45.8,"FIFA / EA FC",null,"ea-sports-fc-24"],["EA SPORTS FC 25",48.8,"FIFA / EA FC",null,"ea-sports-fc-25"],["EA SPORTS FC 26",62.4,"FIFA / EA FC",null,"ea-sports-fc-26"],["EA SPORTS FC 27",71,"FIFA / EA FC",null,"ea-sports-fc-27"],["FIFA 13",6.7,"FIFA / EA FC",null,"fifa-13"],["FIFA 14",15.2,"FIFA / EA FC",null,"fifa-14"],["FIFA 15",13.4,"FIFA / EA FC",null,"fifa-15"],["FIFA 16",14.5,"FIFA / EA FC",null,"fifa-16"],["FIFA 18",42.2,"FIFA / EA FC",null,"fifa-18"],["FIFA 19",43.6,"FIFA / EA FC",null,"fifa-19"],["FIFA 23",50,"FIFA / EA FC",null,"fifa-23"],["Forza Horizon 5",100,"Forza Horizon",null,"forza-horizon-5"],["Forza Horizon 6",145.7,"Forza Horizon",null,"forza-horizon-6"],["God of War",61.9,"God of War",null,"god-of-war"],["God of War III Remastered",45.8,"God of War",null,"god-of-war-iii-remastered"],["God of War Ragnarok",161,"God of War",null,"god-of-war-ragnarok"],["Hello Neighbor Hide And Seek",1.6,"Hello Neighbour0",null,"hello-neighbor-hide-and-seek"],["Hello Neighbour",4.5,"Hello Neighbour0",null,"hello-neighbour"],["HITMAN 2",56.2,"HITMAN",null,"hitman-2"],["Hitman 3",55,"HITMAN",null,"hitman-3"],["Hitman Absolution",23.5,"HITMAN",null,"hitman-absolution"],["Hitman™",61.3,"HITMAN",null,"hitman"],["Hollow Knight",7.5,"Hollow Knigh",null,"hollow-knight"],["Hollow Knight AR",7.4,"Hollow Knigh",null,"hollow-knight-ar"],["Hollow Knight Silksong",7.6,"Hollow Knigh",null,"hollow-knight-silksong"],["Hollow Knight Silksong AR",7.6,"Hollow Knigh",null,"hollow-knight-silksong-ar"],["Horizon - Zero Dawn Remastered",78.4,"Horizon",null,"horizon-zero-dawn-remastered"],["Horizon - Zero Down CE 56.4 GB",56.5,"Horizon",null,"horizon-zero-down-ce-56-4-gb"],["Horizon Forbidden West Complete Edition 125 GB",125,"Horizon",null,"horizon-forbidden-west-complete-edition-125-gb"],["Just Cause 2",4,"Just Cause",null,"just-cause-2"],["Just Cause 3",60.4,"Just Cause",null,"just-cause-3"],["Just Cause 4",49.2,"Just Cause",null,"just-cause-4"],["Left 4 Dead",4.5,"Left 4 Dead",null,"left-4-dead"],["Left 4 Dead II",6.2,"Left 4 Dead",null,"left-4-dead-ii"],["Life is Strange - True Colors",21.4,"Life Is Strange",null,"life-is-strange-true-colors"],["Life is Strange 2",42,"Life Is Strange",null,"life-is-strange-2"],["Life Is Strange Double Exposure",39.6,"Life Is Strange",null,"life-is-strange-double-exposure"],["Life is Strange Remastered",64.4,"Life Is Strange",null,"life-is-strange-remastered"],["Life Is Strange Reunion",26.9,"Life Is Strange",null,"life-is-strange-reunion"],["Little Nightmares",9.1,"Little Nightmares",null,"little-nightmares"],["Little Nightmares II",9,"Little Nightmares",null,"little-nightmares-ii"],["Little Nightmares III",13.1,"Little Nightmares",null,"little-nightmares-iii"],["Mafia 1 Definitive Edition (27.5 GB)",27.7,"Mafia",null,"mafia-1-definitive-edition-27-5-gb"],["Mafia 2",7.4,"Mafia",null,"mafia-2"],["Mafia 3",36.9,"Mafia",null,"mafia-3"],["Mafia 3 Defenative Edition",45.9,"Mafia",null,"mafia-3-defenative-edition"],["Mafia II - Definitive Edition",44.9,"Mafia",null,"mafia-ii-definitive-edition"],["Mafia The Old Country",46.1,"Mafia",null,"mafia-the-old-country"],["Super Mario 3D World",3.6,"Mario",null,"super-mario-3d-world"],["Super Mario Odyssey",6.2,"Mario",null,"super-mario-odyssey"],["Max Payne 2",5.6,"Max Payne",null,"max-payne-2"],["Max Payne 3 - Complete Edition",32.5,"Max Payne",null,"max-payne-3-complete-edition"],["MaxPayne 1",1.2,"Max Payne",null,"maxpayne-1"],["Medal of Honor 2010",7.2,"Medal of Honor",null,"medal-of-honor-2010"],["Medal Of Honor Allies Assault ,spearhead and Breakthrough™",1.1,"Medal of Honor",null,"medal-of-honor-allies-assault-spearhead-and-breakthrough"],["Medal of Honor Pacific Assault",4.3,"Medal of Honor",null,"medal-of-honor-pacific-assault"],["Medal of Honor Warfighter",16,"Medal of Honor",null,"medal-of-honor-warfighter"],["Middle-Earth - Shadow of Mordor",39.3,"Middle Earth Shadow of Mordor",null,"middle-earth-shadow-of-mordor"],["Middle-earth Shadow of War",50.4,"Middle Earth Shadow of Mordor",null,"middle-earth-shadow-of-war"],["Mirrors Edge",7.3,"Mirrors Edge",null,"mirrors-edge"],["Mirrors Edge Catalyst",23.4,"Mirrors Edge",null,"mirrors-edge-catalyst"],["Mortal Kombat 1",141.7,"Mortal kombat",null,"mortal-kombat-1"],["Mortal Kombat 10",43.4,"Mortal kombat",null,"mortal-kombat-10"],["Mortal Kombat 11",103.7,"Mortal kombat",null,"mortal-kombat-11"],["Mortal Kombat Komplete Edition",8.5,"Mortal kombat",null,"mortal-kombat-komplete-edition"],["Mortal Kombat XL",43.4,"Mortal kombat",null,"mortal-kombat-xl"],["Mortal Shell",14.1,"Mortal kombat",null,"mortal-shell"],["Moto Racer 3",1.3,"MOTO RACER",null,"moto-racer-3"],["Moto Racer 4",9.7,"MOTO RACER",null,"moto-racer-4"],["MotoGP 18",14.5,"MOTO RACER",null,"motogp-18"],["Nartuo 3",7.6,"Nartuo",null,"nartuo-3"],["NARUTO SHIPPUDEN Ultimate Ninja Storm 4",38.9,"Nartuo",null,"naruto-shippuden-ultimate-ninja-storm-4"],["Need for Speed Carbon",5.3,"Need for Speed",null,"need-for-speed-carbon"],["Need for Speed Heat",30.3,"Need for Speed",null,"need-for-speed-heat"],["Need for Speed Most Wanted Limited Edition",6.3,"Need for Speed",null,"need-for-speed-most-wanted-limited-edition"],["Need For Speed Most Wanted Remaster Edition",7.2,"Need for Speed",null,"need-for-speed-most-wanted-remaster-edition"],["Need For Speed Payback",27.7,"Need for Speed",null,"need-for-speed-payback"],["Need for Speed Rivals",8.8,"Need for Speed",null,"need-for-speed-rivals"],["Need For Speed Shift",5.2,"Need for Speed",null,"need-for-speed-shift"],["Need For Speed Shift II Unleashed",6.6,"Need for Speed",null,"need-for-speed-shift-ii-unleashed"],["Need for Speed The Run",16.4,"Need for Speed",null,"need-for-speed-the-run"],["Need for Speed Unbound",34.2,"Need for Speed",null,"need-for-speed-unbound"],["Need-for-Speed-Undercover",5.8,"Need for Speed",null,"need-for-speed-undercover"],["Nioh 2 - Complete Edition",76.4,"Nioh",null,"nioh-2-complete-edition"],["Nioh 3",113.9,"Nioh",null,"nioh-3"],["Fall Guys",14.9,"Online",null,"fall-guys"],["Fortnite",38.7,"Online",null,"fortnite"],["League Of Legends",49.9,"Online",null,"league-of-legends"],["Rocketleague",39.6,"Online",null,"rocketleague"],["VALORANT",33.1,"Online",null,"valorant"],["Ori and The Blind Forest - Definitive Edition",10.4,"Ori",null,"ori-and-the-blind-forest-definitive-edition"],["Ori and The Blind Forest - Definitive Edition - AR",10.5,"Ori",null,"ori-and-the-blind-forest-definitive-edition-ar"],["Ori and the Will of the Wisps",15.2,"Ori",null,"ori-and-the-will-of-the-wisps"],["Outlast + Whistleblower",5.7,"Outlast",null,"outlast-whistleblower"],["Outlast 2",25.3,"Outlast",null,"outlast-2"],["PC Building Simulator",30.2,"PC Building",null,"pc-building-simulator"],["PC Building Simulator 2",25.1,"PC Building",null,"pc-building-simulator-2"],["PES 2006",1.1,"pes",null,"pes-2006"],["Pes 2008",3.8,"pes",null,"pes-2008"],["PES 2010",8.4,"pes",null,"pes-2010"],["PES 2011",13.3,"pes",null,"pes-2011"],["PES 2013",5.7,"pes",null,"pes-2013"],["PES 2015",8.1,"pes",null,"pes-2015"],["PES 2016",20.8,"pes",null,"pes-2016"],["PES 2017 ( PES PROFESSHNAL ) 21.1 GB",21.6,"pes",null,"pes-2017-pes-professhnal-21-1-gb"],["PES 2017 DownloadComputerGames.net",3.9,"pes",null,"pes-2017-downloadcomputergames-net"],["PES Evolution Soccer 2018",34.3,"pes",null,"pes-evolution-soccer-2018"],["PES Evolution Soccer 2019",29.8,"pes",null,"pes-evolution-soccer-2019"],["PES Evolution Soccer 2020",66.6,"pes",null,"pes-evolution-soccer-2020"],["PES Evolution Soccer 2021",64.2,"pes",null,"pes-evolution-soccer-2021"],["Pro Evolution Soccer 2018",24.7,"pes",null,"pro-evolution-soccer-2018"],["Pro Evolution Soccer 2019",24.7,"pes",null,"pro-evolution-soccer-2019"],["SP Football Life 2023",50,"pes",null,"sp-football-life-2023"],["SP Football Life 2026",71.4,"pes",null,"sp-football-life-2026"],["Prototype1 3.03 GB",3,"Prototype",null,"prototype1-3-03-gb"],["Prototype2 9.64 GB",9.6,"Prototype",null,"prototype2-9-64-gb"],["Red Dead Redemption 1",9.7,"Red Dead Redemption",null,"red-dead-redemption-1"],["Red Dead Redemption 2",119.4,"Red Dead Redemption",null,"red-dead-redemption-2"],["Resident Evil - Resistance",25.4,"Resident Evil",null,"resident-evil-resistance"],["Resident Evil 2 Remeke",33.4,"Resident Evil",null,"resident-evil-2-remeke"],["Resident Evil 3 Remake",22.4,"Resident Evil",null,"resident-evil-3-remake"],["Resident Evil 4 - HD Project",38.8,"Resident Evil",null,"resident-evil-4-hd-project"],["Resident Evil 4 Remake",70,"Resident Evil",null,"resident-evil-4-remake"],["Resident Evil 5 Gold Edition",20.3,"Resident Evil",null,"resident-evil-5-gold-edition"],["Resident Evil 6",17.3,"Resident Evil",null,"resident-evil-6"],["Resident Evil 8 Village",36.9,"Resident Evil",null,"resident-evil-8-village"],["Resident Evil HD Remaster",17.6,"Resident Evil",null,"resident-evil-hd-remaster"],["Resident Evil Requiem",76.3,"Resident Evil",null,"resident-evil-requiem"],["Resident Evil Revelations 2",18.3,"Resident Evil",null,"resident-evil-revelations-2"],["Resident Evil Zero HD Remaster",11.6,"Resident Evil",null,"resident-evil-zero-hd-remaster"],["Resident Evil7 VII Biohazard",63.9,"Resident Evil",null,"resident-evil7-vii-biohazard"],["Silent Hill 2",34.5,"Silent Hill",null,"silent-hill-2"],["Silent Hill f",47.1,"Silent Hill",null,"silent-hill-f"],["Silent Hill Townfall 73.4Gb",73.5,"Silent Hill",null,"silent-hill-townfall-73-4gb"],["Marvel's Spider-Man 2",117,"Spider-Man",null,"marvel-s-spider-man-2"],["Marvels SpiderMan Remastered",66.4,"Spider-Man",null,"marvels-spiderman-remastered"],["Marvel’s Spider-Man - Miles Morales",48.5,"Spider-Man",null,"marvel-s-spider-man-miles-morales"],["Spider Man - Shattered Dimensions",13.4,"Spider-Man",null,"spider-man-shattered-dimensions"],["Spider-Man - Web of Shadows",7.6,"Spider-Man",null,"spider-man-web-of-shadows"],["The Amazing Spider Man",7.7,"Spider-Man",null,"the-amazing-spider-man"],["The Amazing Spider Man 2",8.1,"Spider-Man",null,"the-amazing-spider-man-2"],["Star Wars - Battlefront 2",59.5,"Star wars",null,"star-wars-battlefront-2"],["Star Wars Jedi Fallen Order",50.3,"Star wars",null,"star-wars-jedi-fallen-order"],["Star Wars Jedi Survivor",122.7,"Star wars",null,"star-wars-jedi-survivor"],["Star Wars Outlaws",71.2,"Star wars",null,"star-wars-outlaws"],["Tekken 7",57.3,"Tekken",null,"tekken-7"],["TEKKEN 8",87.1,"Tekken",null,"tekken-8"],["The Elder Scrolls IV Oblivion Remastered",124.9,"The Elder",null,"the-elder-scrolls-iv-oblivion-remastered"],["The Elder Scrolls V Skyrim - Legendary Edition",13.1,"The Elder",null,"the-elder-scrolls-v-skyrim-legendary-edition"],["The Last of Us - Part I Remastered 66.8GB",66.9,"The Last of Us",null,"the-last-of-us-part-i-remastered-66-8gb"],["The Last of Us - Part II Remastered",81.5,"The Last of Us",null,"the-last-of-us-part-ii-remastered"],["Tom Clancy's Ghost Recon - Wildlands",122.6,"Tom Clancy's",null,"tom-clancy-s-ghost-recon-wildlands"],["Tom Clancy's Rainbow Six - Siege",36,"Tom Clancy's",null,"tom-clancy-s-rainbow-six-siege"],["Tom Clancy's Splinter Cell Conviction",7,"Tom Clancy's",null,"tom-clancy-s-splinter-cell-conviction"],["Rise of the Tomb Raider",35,"Tombraider",null,"rise-of-the-tomb-raider"],["Shadow of the Tomb Raider",37.6,"Tombraider",null,"shadow-of-the-tomb-raider"],["Tombraider 2013",11.5,"Tombraider",null,"tombraider-2013"],["UNCHARTED Legacy of Thieves Collection",97.6,"UNCHARTED",null,"uncharted-legacy-of-thieves-collection"],["Uncharted The Nathan Drake Collection",59.7,"UNCHARTED",null,"uncharted-the-nathan-drake-collection"],["Watch Dogs",22.1,"WATCH DOGS",null,"watch-dogs"],["Watch Dogs 2",33.7,"WATCH DOGS",null,"watch-dogs-2"],["Watch Dogs Legion",105.9,"WATCH DOGS",null,"watch-dogs-legion"],["Wolfenstein II The New Colossus (2)",44.1,"Wolfenstein",null,"wolfenstein-ii-the-new-colossus-2"],["Wolfenstein The New Order",43.6,"Wolfenstein",null,"wolfenstein-the-new-order"],["Wolfenstein The Old Blood",36.4,"Wolfenstein",null,"wolfenstein-the-old-blood"],["007 First Light",59.9,"ألعاب متنوعة",null,"007-first-light"],["A Way Out",20.9,"ألعاب متنوعة",null,"a-way-out"],["ABZU",4.5,"ألعاب متنوعة",null,"abzu"],["Aliens Vs Predator",15.2,"ألعاب متنوعة",null,"aliens-vs-predator"],["American Truck Simulator",22.4,"ألعاب متنوعة",null,"american-truck-simulator"],["ARK - Survival Evolved",273,"ألعاب متنوعة",null,"ark-survival-evolved"],["Arma 3",66,"ألعاب متنوعة",null,"arma-3"],["Assemble with Care",1.1,"ألعاب متنوعة",null,"assemble-with-care"],["Awakened PoE Trade",71.7,"ألعاب متنوعة",null,"awakened-poe-trade"],["Beast of Reincarnation",35.4,"ألعاب متنوعة",null,"beast-of-reincarnation"],["Beyond - Two Souls",60.3,"ألعاب متنوعة",null,"beyond-two-souls"],["Big Helmet Heroes 5.35 GB",5.4,"ألعاب متنوعة",null,"big-helmet-heroes-5-35-gb"],["BIOMUTANT",25.2,"ألعاب متنوعة",null,"biomutant"],["Black Myth Wukong",141.8,"ألعاب متنوعة",null,"black-myth-wukong"],["Blair Witch",13.4,"ألعاب متنوعة",null,"blair-witch"],["Bloodborne",31,"ألعاب متنوعة",null,"bloodborne"],["BloodRayne 2 (4.53 GB)",4.5,"ألعاب متنوعة",null,"bloodrayne-2-4-53-gb"],["Blur",7.2,"ألعاب متنوعة",null,"blur"],["Bodycam",47.2,"ألعاب متنوعة",null,"bodycam"],["Borderlands 3",90.8,"ألعاب متنوعة",null,"borderlands-3"],["BRAMBLE the mountain king",7,"ألعاب متنوعة",null,"bramble-the-mountain-king"],["Buckshot Roulette",1.1,"ألعاب متنوعة",null,"buckshot-roulette"],["Burnout Paradise",7,"ألعاب متنوعة",null,"burnout-paradise"],["Castle-Wolfenstein",14.4,"ألعاب متنوعة",null,"castle-wolfenstein"],["Clair Obscur - Expedition 33",44.7,"ألعاب متنوعة",null,"clair-obscur-expedition-33"],["Command & Conquer - Red Alert 3 - Dilogy 14.2 GB",14.3,"ألعاب متنوعة",null,"command-conquer-red-alert-3-dilogy-14-2-gb"],["Command & Conquer - Remastered Collection",25.2,"ألعاب متنوعة",null,"command-conquer-remastered-collection"],["Company of Heroes",3.9,"ألعاب متنوعة",null,"company-of-heroes"],["Contra - Operation Galuga",13.6,"ألعاب متنوعة",null,"contra-operation-galuga"],["Cooking Simulator",10.5,"ألعاب متنوعة",null,"cooking-simulator"],["Crimson Desert",130.8,"ألعاب متنوعة",null,"crimson-desert"],["CRYSIS",22.7,"ألعاب متنوعة",null,"crysis"],["Cuphead",5.9,"ألعاب متنوعة",null,"cuphead"],["Cyberpunk 2077",90.7,"ألعاب متنوعة",null,"cyberpunk-2077"],["Dakar 18",39.1,"ألعاب متنوعة",null,"dakar-18"],["Dark Souls Prepare to Die Edition",3.5,"ألعاب متنوعة",null,"dark-souls-prepare-to-die-edition"],["Days Gone",109.1,"ألعاب متنوعة",null,"days-gone"],["Death Stranding",51.3,"ألعاب متنوعة",null,"death-stranding"],["Deathloop",30.1,"ألعاب متنوعة",null,"deathloop"],["Delta Force Xtreme 2",1.4,"ألعاب متنوعة",null,"delta-force-xtreme-2"],["Destroy All Humans!",15.6,"ألعاب متنوعة",null,"destroy-all-humans"],["DetroitBecomeHuman",60.5,"ألعاب متنوعة",null,"detroitbecomehuman"],["Disney Pixar UP",1.6,"ألعاب متنوعة",null,"disney-pixar-up"],["Driver San Francisco",4.5,"ألعاب متنوعة",null,"driver-san-francisco"],["Duke Nukem",8.1,"ألعاب متنوعة",null,"duke-nukem"],["DUSK",14.8,"ألعاب متنوعة",null,"dusk"],["ECHO",6,"ألعاب متنوعة",null,"echo"],["Echoes of the End",43.4,"ألعاب متنوعة",null,"echoes-of-the-end"],["ELDEN RING",90,"ألعاب متنوعة",null,"elden-ring"],["Embr",9.1,"ألعاب متنوعة",null,"embr"],["ENSLAVED Odyssey to the West Premium Edition",14.3,"ألعاب متنوعة",null,"enslaved-odyssey-to-the-west-premium-edition"],["Escape Simulator",9,"ألعاب متنوعة",null,"escape-simulator"],["Euro.Truck.Sim.2",33.4,"ألعاب متنوعة",null,"euro-truck-sim-2"],["Evil West",33.3,"ألعاب متنوعة",null,"evil-west"],["F.E.A.R",4.1,"ألعاب متنوعة",null,"f-e-a-r"],["Fallout 4",34.8,"ألعاب متنوعة",null,"fallout-4"],["Farming Simulator 25 50gb",50,"ألعاب متنوعة",null,"farming-simulator-25-50gb"],["Fatal Frame II Crimson Butterfly Remake",36.7,"ألعاب متنوعة",null,"fatal-frame-ii-crimson-butterfly-remake"],["Flintlock - The Siege of Dawn",15.5,"ألعاب متنوعة",null,"flintlock-the-siege-of-dawn"],["Gang Beasts",2.7,"ألعاب متنوعة",null,"gang-beasts"],["Garfield Kart - Furious Racing",5.1,"ألعاب متنوعة",null,"garfield-kart-furious-racing"],["GEARS OF WAR",110.3,"ألعاب متنوعة",null,"gears-of-war"],["Getting Over It",1.2,"ألعاب متنوعة",null,"getting-over-it"],["Ghost of Tsushima DC",66.7,"ألعاب متنوعة",null,"ghost-of-tsushima-dc"],["Ghostrunner",25.3,"ألعاب متنوعة",null,"ghostrunner"],["Ghostwire - Tokyo",17.2,"ألعاب متنوعة",null,"ghostwire-tokyo"],["Ghostwire - Tokyo (2)",17.1,"ألعاب متنوعة",null,"ghostwire-tokyo-2"],["Gotham Knights",51.9,"ألعاب متنوعة",null,"gotham-knights"],["Grand Theft Auto V",163,"ألعاب متنوعة",null,"grand-theft-auto-v"],["GTA - San Andreas",4.7,"ألعاب متنوعة",null,"gta-san-andreas"],["GTA-IV",8.3,"ألعاب متنوعة",null,"gta-iv"],["GTA-Vice-City-Stories",3.2,"ألعاب متنوعة",null,"gta-vice-city-stories"],["Half-Life 2",3.2,"ألعاب متنوعة",null,"half-life-2"],["Halo Infinite",46.6,"ألعاب متنوعة",null,"halo-infinite"],["Hell is Us",21,"ألعاب متنوعة",null,"hell-is-us"],["Hellblade",88,"ألعاب متنوعة",null,"hellblade"],["High On Life",49,"ألعاب متنوعة",null,"high-on-life"],["Hob",2.4,"ألعاب متنوعة",null,"hob"],["Hogwarts Legacy",73.3,"ألعاب متنوعة",null,"hogwarts-legacy"],["House Flippe",3.8,"ألعاب متنوعة",null,"house-flippe"],["Human Fall Flat Factory",2,"ألعاب متنوعة",null,"human-fall-flat-factory"],["Immortals Fenyx Rising",35.4,"ألعاب متنوعة",null,"immortals-fenyx-rising"],["in ZOI.v0.1.6",43.2,"ألعاب متنوعة",null,"in-zoi-v0-1-6"],["Injustice 2",39,"ألعاب متنوعة",null,"injustice-2"],["Inside",2.3,"ألعاب متنوعة",null,"inside"],["Internet Cafe Simulator 2",9.8,"ألعاب متنوعة",null,"internet-cafe-simulator-2"],["Invincible VS",11.3,"ألعاب متنوعة",null,"invincible-vs"],["It Takes Two",43.6,"ألعاب متنوعة",null,"it-takes-two"],["James Bond 007 Blood Stone",9.2,"ألعاب متنوعة",null,"james-bond-007-blood-stone"],["Jujutsu Kaisen Cursed Clash",9.6,"ألعاب متنوعة",null,"jujutsu-kaisen-cursed-clash"],["JUMP FORCE",20.5,"ألعاب متنوعة",null,"jump-force"],["Just Die Already",2.2,"ألعاب متنوعة",null,"just-die-already"],["Keep Out",7.7,"ألعاب متنوعة",null,"keep-out"],["Kena - Bridge of Spirits",20.3,"ألعاب متنوعة",null,"kena-bridge-of-spirits"],["Killing Floor",73.2,"ألعاب متنوعة",null,"killing-floor"],["Kingdom Come Deliverance",77.3,"ألعاب متنوعة",null,"kingdom-come-deliverance"],["Kingdom Come Deliverance II",83.6,"ألعاب متنوعة",null,"kingdom-come-deliverance-ii"],["Legend of Zelda - Ocarina of Time",60.2,"ألعاب متنوعة",null,"legend-of-zelda-ocarina-of-time"],["Legend of Zelda - Ocarina of Time (Arabic)",60.5,"ألعاب متنوعة",null,"legend-of-zelda-ocarina-of-time-arabic"],["LEGO Marvel super heroes",34.8,"ألعاب متنوعة",null,"lego-marvel-super-heroes"],["Lies of P full story",59.9,"ألعاب متنوعة",null,"lies-of-p-full-story"],["Lords of the Fallen",49.9,"ألعاب متنوعة",null,"lords-of-the-fallen"],["Lost Planet 3",15.1,"ألعاب متنوعة",null,"lost-planet-3"],["Mad Max",32.9,"ألعاب متنوعة",null,"mad-max"],["MADiSON",8.2,"ألعاب متنوعة",null,"madi-son"],["Martha Is Dead",16.1,"ألعاب متنوعة",null,"martha-is-dead"],["Marvel's VS Capcom Infinite 2017",11.6,"ألعاب متنوعة",null,"marvel-s-vs-capcom-infinite-2017"],["Marvel's Vs Capcom Ultimate 3 2011",1.7,"ألعاب متنوعة",null,"marvel-s-vs-capcom-ultimate-3-2011"],["Marvels Avengers Endgame Edition",148.3,"ألعاب متنوعة",null,"marvels-avengers-endgame-edition"],["Marvels Guardians of the Galaxy",67.8,"ألعاب متنوعة",null,"marvels-guardians-of-the-galaxy"],["Max-Payne",7.6,"ألعاب متنوعة",null,"max-payne"],["MechWarrior 5 - Mercenaries [FitGirl Repack]",17.3,"ألعاب متنوعة",null,"mechwarrior-5-mercenaries-fitgirl-repack"],["MGS Delta Snake Eater",94.4,"ألعاب متنوعة",null,"mgs-delta-snake-eater"],["Monster Hunter World - Iceborne",47.9,"ألعاب متنوعة",null,"monster-hunter-world-iceborne"],["Morbid - The Lords of Ire",12.3,"ألعاب متنوعة",null,"morbid-the-lords-of-ire"],["Mortal Shell",14.9,"ألعاب متنوعة",null,"mortal-shell-2"],["MotoGP 22",26.9,"ألعاب متنوعة",null,"motogp-22"],["Mount and Blade II Bannerlord",46,"ألعاب متنوعة",null,"mount-and-blade-ii-bannerlord"],["MOUSE - P.I. For Hire",10,"ألعاب متنوعة",null,"mouse-p-i-for-hire"],["Murdered Soul Suspect",8.4,"ألعاب متنوعة",null,"murdered-soul-suspect"],["MXGP 2021 The Official Motocross Videogame",16,"ألعاب متنوعة",null,"mxgp-2021-the-official-motocross-videogame"],["My Friend Pedro",3.6,"ألعاب متنوعة",null,"my-friend-pedro"],["My Hero One's Justice 2",8.3,"ألعاب متنوعة",null,"my-hero-one-s-justice-2"],["NieR Replicant 2021",23.4,"ألعاب متنوعة",null,"nier-replicant-2021"],["One Piece - Burning Blood",11.5,"ألعاب متنوعة",null,"one-piece-burning-blood"],["Only Up",4.8,"ألعاب متنوعة",null,"only-up"],["Overcooked! 2",7.5,"ألعاب متنوعة",null,"overcooked-2"],["Overcooked! All You Can Eat",7.8,"ألعاب متنوعة",null,"overcooked-all-you-can-eat"],["Pacify",1.5,"ألعاب متنوعة",null,"pacify"],["Party Panic",1.2,"ألعاب متنوعة",null,"party-panic"],["Passpartout The Starving Artist",1.3,"ألعاب متنوعة",null,"passpartout-the-starving-artist"],["PAYDAY 2",18.3,"ألعاب متنوعة",null,"payday-2"],["Phantom Blade Zero",140,"ألعاب متنوعة",null,"phantom-blade-zero"],["Phasmophobia.v0.12.0.2.Multiplayer",29.5,"ألعاب متنوعة",null,"phasmophobia-v0-12-0-2-multiplayer"],["Planet of Lana",9.4,"ألعاب متنوعة",null,"planet-of-lana"],["Poppy Playtime",50.7,"ألعاب متنوعة",null,"poppy-playtime"],["Portal Collection",43.9,"ألعاب متنوعة",null,"portal-collection"],["Portal Stories Mel",7.5,"ألعاب متنوعة",null,"portal-stories-mel"],["Pragmata",34.8,"ألعاب متنوعة",null,"pragmata"],["Prince of Persia The Forgotten Sands",6.1,"ألعاب متنوعة",null,"prince-of-persia-the-forgotten-sands"],["Project CARS 3",45.6,"ألعاب متنوعة",null,"project-cars-3"],["Pummel Party",2.1,"ألعاب متنوعة",null,"pummel-party"],["Quantum Break",67,"ألعاب متنوعة",null,"quantum-break"],["Quantum Break",67,"ألعاب متنوعة",null,"quantum-break-2"],["Raft",9.6,"ألعاب متنوعة",null,"raft"],["RAGE 2",28.9,"ألعاب متنوعة",null,"rage-2"],["Rayman",13.1,"ألعاب متنوعة",null,"rayman"],["Reanimal",15.5,"ألعاب متنوعة",null,"reanimal"],["Remothered - Broken Porcelain",7.4,"ألعاب متنوعة",null,"remothered-broken-porcelain"],["Replaced",5.6,"ألعاب متنوعة",null,"replaced"],["Returnal",58.8,"ألعاب متنوعة",null,"returnal"],["Ri ME",7.3,"ألعاب متنوعة",null,"ri-me"],["RIDE",70.3,"ألعاب متنوعة",null,"ride"],["Road Redemption",5.7,"ألعاب متنوعة",null,"road-redemption"],["Rogue Warrior",4.5,"ألعاب متنوعة",null,"rogue-warrior"],["RUSH A Disney PIXAR Adventure",25,"ألعاب متنوعة",null,"rush-a-disney-pixar-adventure"],["Ryse Son of Rome",25.9,"ألعاب متنوعة",null,"ryse-son-of-rome"],["Samurai Jack - Battle Through Time",4.1,"ألعاب متنوعة",null,"samurai-jack-battle-through-time"],["Schedule I",6.9,"ألعاب متنوعة",null,"schedule-i"],["Sekiro - Shadows Die Twice",12.9,"ألعاب متنوعة",null,"sekiro-shadows-die-twice"],["Shadow Warrior 3",24.2,"ألعاب متنوعة",null,"shadow-warrior-3"],["SIFU",20.1,"ألعاب متنوعة",null,"sifu"],["Sleeping Dogs Pack",28,"ألعاب متنوعة",null,"sleeping-dogs-pack"],["Sniper Elite",98.3,"ألعاب متنوعة",null,"sniper-elite"],["Sniper Ghost Warrior",4.6,"ألعاب متنوعة",null,"sniper-ghost-warrior"],["Snow Runner",61.4,"ألعاب متنوعة",null,"snow-runner"],["Sonic Colors - Ultimate",7.1,"ألعاب متنوعة",null,"sonic-colors-ultimate"],["Sonic Colors - Ultimate (2)",7.1,"ألعاب متنوعة",null,"sonic-colors-ultimate-2"],["Sons.of.the.Forest.v43470",15.6,"ألعاب متنوعة",null,"sons-of-the-forest-v43470"],["South of Midnight",83.7,"ألعاب متنوعة",null,"south-of-midnight"],["Space Marine 2",65.3,"ألعاب متنوعة",null,"space-marine-2"],["Spec Ops The Line",7.3,"ألعاب متنوعة",null,"spec-ops-the-line"],["Split Fiction",87.9,"ألعاب متنوعة",null,"split-fiction"],["Stalker 2 Heart of Chornobyl",152.4,"ألعاب متنوعة",null,"stalker-2-heart-of-chornobyl"],["Starfield",117.5,"ألعاب متنوعة",null,"starfield"],["State of Decay 2 - Juggernaut Edition",17.5,"ألعاب متنوعة",null,"state-of-decay-2-juggernaut-edition"],["Stray",6.6,"ألعاب متنوعة",null,"stray"],["Stronghold Crusader Definitive Edition",5.8,"ألعاب متنوعة",null,"stronghold-crusader-definitive-edition"],["Styx Shards of Darkness",10.5,"ألعاب متنوعة",null,"styx-shards-of-darkness"],["Surgeon Simulator 2013",1.1,"ألعاب متنوعة",null,"surgeon-simulator-2013"],["Tales from the Borderlands",8.5,"ألعاب متنوعة",null,"tales-from-the-borderlands"],["Tennis World Tour 2",11.4,"ألعاب متنوعة",null,"tennis-world-tour-2"],["Tested on Humans Escape Room",3.2,"ألعاب متنوعة",null,"tested-on-humans-escape-room"],["The Blood of Dawnwalker",61.2,"ألعاب متنوعة",null,"the-blood-of-dawnwalker"],["The Darkness II",7.2,"ألعاب متنوعة",null,"the-darkness-ii"],["The Elder Scrolls V Skyrim",12.2,"ألعاب متنوعة",null,"the-elder-scrolls-v-skyrim"],["The House of Da Vinci",4.8,"ألعاب متنوعة",null,"the-house-of-da-vinci"],["The House of Da Vinci 3",6.5,"ألعاب متنوعة",null,"the-house-of-da-vinci-3"],["THE HOUSE OF THE DEAD Remake",7.3,"ألعاب متنوعة",null,"the-house-of-the-dead-remake"],["The Medium",39.5,"ألعاب متنوعة",null,"the-medium"],["The Pedestrian",1.6,"ألعاب متنوعة",null,"the-pedestrian"],["The Quarry",46.6,"ألعاب متنوعة",null,"the-quarry"],["The Sims 4",11.5,"ألعاب متنوعة",null,"the-sims-4"],["The Walking Dead - Definitive Series",46.1,"ألعاب متنوعة",null,"the-walking-dead-definitive-series"],["The Witcher 3 Wild Hunt",52.9,"ألعاب متنوعة",null,"the-witcher-3-wild-hunt"],["Titanfall 2",63.6,"ألعاب متنوعة",null,"titanfall-2"],["TMNT Arcade Wrath of the Mutants",6.6,"ألعاب متنوعة",null,"tmnt-arcade-wrath-of-the-mutants"],["Tom Clancys EndWar",7.7,"ألعاب متنوعة",null,"tom-clancys-endwar"],["Tropico 6",16,"ألعاب متنوعة",null,"tropico-6"],["Ultimate Marvel vs. Capcom 3",3.6,"ألعاب متنوعة",null,"ultimate-marvel-vs-capcom-3"],["Unravel",10,"ألعاب متنوعة",null,"unravel"],["Until Dawn",59.4,"ألعاب متنوعة",null,"until-dawn"],["Valheim",1,"ألعاب متنوعة",null,"valheim"],["Vampire - The Masquerade - Swansong",23.5,"ألعاب متنوعة",null,"vampire-the-masquerade-swansong"],["Visage",2,"ألعاب متنوعة",null,"visage"],["Wheelman",7.8,"ألعاب متنوعة",null,"wheelman"],["Whos Your Daddy",5.6,"ألعاب متنوعة",null,"whos-your-daddy"],["Wolfenstein II The New Colossus",44.1,"ألعاب متنوعة",null,"wolfenstein-ii-the-new-colossus"],["Wuchang Fallen Feathers",50.5,"ألعاب متنوعة",null,"wuchang-fallen-feathers"],["X-Men Origins - Wolverine",6.8,"ألعاب متنوعة",null,"x-men-origins-wolverine"],["Yakuza 3 Remastered 2021",9,"ألعاب متنوعة",null,"yakuza-3-remastered-2021"],["Youtubers Life",2.5,"ألعاب متنوعة",null,"youtubers-life"]];
+var $=function(id){return document.getElementById(id)};
+var MISC="ألعاب متنوعة",BIGN=24;
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches,canHover=matchMedia("(hover:hover)").matches;
+var games=GAMES.map(function(g,i){return{id:i,name:g[0],gb:g[1],cat:g[2],file:g[4],price:g[3]!=null?g[3]:Math.round(g[1]*PRICE_PER_GB)}});
+var cats=[];games.forEach(function(g){if(cats.indexOf(g.cat)<0)cats.push(g.cat)});
+var mi=cats.indexOf(MISC);if(mi>0){cats.splice(mi,1);cats.unshift(MISC)}
+var byCat=cats.map(function(c){return games.filter(function(g){return g.cat===c})});
+var DISKS=[500,1000,2000,4000],USABLE={500:465,1000:931,2000:1862,4000:3725},disk=1000,cus=0,cart=[],term="",openId=-1,feat=[],fi=0,hov=false,layer=0,banVis=true,ht,tt,sdt,st={},rlist=[],rshown=96;
+var SZ=[["الكل",0,1e9],["أقل من 20",0,20],["20 – 60",20,60],["60 – 100",60,100],["+100 جيجا",100,1e9]];
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function fmt(gb){return gb>=1000?(gb/1000).toFixed(2)+" TB":(Math.round(gb*10)/10)+" GB"}
+function dl(d){return d>=1000?(d/1000)+" تيرا":d+" جيجا"}
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function ini(s){return s.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()||"🎮"}
+function iu(g,big){var f=g.file;if(window.COVERS){var k=big&&window.COVERS_BIG&&COVERS_BIG[f]||COVERS[f];return k?"data:image/jpeg;base64,"+k:""}return "covers/"+(big?"":"t/")+f+".jpg"}
+function ie(i){if(i.src.indexOf("/covers/t/")>-1)i.src="covers/"+i.dataset.f+".jpg";else i.remove()}
+function gr(g){var h=hue(g.name);return "linear-gradient(135deg,hsl("+h+" 70% 42%),hsl("+((h+50)%360)+" 70% 26%))"}
+function bgOf(g,big){var u=iu(g,big);return (u?"url("+u+") center/cover,":"")+gr(g)}
+function cover(g,extra,big){var u=iu(g,big);return `<div class="cv" style="background:${gr(g)}">${ini(g.name)}${u?`<img src="${u}" alt="" loading="lazy" decoding="async" data-f="${g.file}" onerror="ie(this)">`:""}${extra||""}</div>`}
+function used(){return cart.reduce(function(s,id){return s+games[id].gb},0)}
+function cap(){return disk<0?cus:USABLE[disk]}
+function isBig(i){return cats[i]===MISC||byCat[i].length>BIGN}
+function card(g){var on=cart.indexOf(g.id)>-1;
+  return `<article class="card${on?" in":""}" tabindex="0" data-id="${g.id}">${cover(g,`<span class="sz">${fmt(g.gb)}</span><span class="view">عرض التفاصيل</span><span class="nf">مش هتكفي</span>`)}<div class="cb"><div class="nm">${esc(g.name)}</div><div class="pr"><b>${g.price} ${CURRENCY}</b><button class="ad${on?" on":""}" data-add="${g.id}" aria-label="أضف للهارد">${on?"✓":"+"}</button></div></div></article>`}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},1900)}
+
+/* ---- series strip + dialog ---- */
+function repOf(i){return byCat[i].reduce(function(a,g){return g.gb>a.gb?g:a})}
+function tileHtml(i){var g=repOf(i),u=iu(g);return `<button class="tile" data-go="${i}" aria-label="${esc(cats[i])}">${u?`<img src="${u}" alt="" loading="lazy" decoding="async" data-f="${g.file}" onerror="ie(this)">`:""}<em>${byCat[i].length}</em><b dir="auto">${esc(cats[i])}</b></button>`}
+function drawS(q){q=(q||"").trim().toLowerCase();$("sg").innerHTML=cats.map(function(c,i){return !q||c.toLowerCase().indexOf(q)>-1?tileHtml(i):""}).join("")||'<div class="empty">مفيش سلسلة بالاسم ده.</div>'}
+function openS(){$("sq").value="";drawS();$("sd").showModal()}
+function jumpTo(el,x){var n=0;(function f(){var top=el.getBoundingClientRect().top-((parseInt(getComputedStyle(document.documentElement).getPropertyValue("--hh"))||92)+12+(x||0));
+  if(Math.abs(top)>4&&n<8){window.scrollBy({top:top,behavior:(n||still)?"instant":"smooth"});n++;setTimeout(f,n===1?650:120)}})()}
+function goto(i){$("q").value="";term="";search();for(var k=0;k<=i;k++)buildRow(k);var el=$("r"+i);if(el)jumpTo(el)}
+
+/* ---- sections (built lazily) ---- */
+function rowsHtml(){return cats.map(function(c,i){var n=byCat[i].length;
+  return `<section class="rowx" id="r${i}" data-i="${i}"><div class="rh"><h2>${esc(c)}</h2><em>${n}</em>${isBig(i)?"":`<div class="ar"><button data-sc="1" aria-label="السابق">›</button><button data-sc="-1" aria-label="التالي">‹</button></div>`}</div><div class="rb"></div></section>`}).join("")}
+function bigShell(i){return `<div class="bar2"><select class="bsort" data-bs="${i}" aria-label="ترتيب"><option value="name">الاسم A-Z</option><option value="sizeA">الحجم: الأصغر</option><option value="sizeD">الحجم: الأكبر</option><option value="priceA">السعر: الأقل</option><option value="priceD">السعر: الأعلى</option></select><div class="szf">${SZ.map(function(z,k){return `<button class="chip" aria-pressed="${k===0}" data-sz="${k}" data-i="${i}">${z[0]}</button>`}).join("")}</div><span class="bc2" id="bn${i}"></span></div><nav class="az" id="az${i}"></nav><div id="bg${i}"></div>`}
+var CMP={name:function(a,b){return a.name.localeCompare(b.name,"en",{sensitivity:"base",numeric:true})},sizeA:function(a,b){return a.gb-b.gb},sizeD:function(a,b){return b.gb-a.gb},priceA:function(a,b){return a.price-b.price},priceD:function(a,b){return b.price-a.price}};
+function renderBig(i){var s=st[i],z=SZ[s.sz],f=byCat[i].filter(function(g){return g.gb>=z[1]&&g.gb<z[2]}).sort(CMP[s.sort]),az=$("az"+i),bg=$("bg"+i);
+  $("bn"+i).textContent=f.length+" لعبة";
+  if(!f.length){az.hidden=true;bg.innerHTML='<div class="rgrid"><div class="empty">مفيش ألعاب بالمواصفات دي.</div></div>'}
+  else if(s.sort==="name"){var gp={},ks=[];f.forEach(function(g){var k=/^[a-z]/i.test(g.name)?g.name[0].toUpperCase():"#";if(!gp[k]){gp[k]=[];ks.push(k)}gp[k].push(g)});
+    ks.sort(function(a,b){return a==="#"?-1:b==="#"?1:a<b?-1:1});az.hidden=false;
+    az.innerHTML=ks.map(function(k){return `<button data-az="${i}|${k}">${k}</button>`}).join("");
+    bg.innerHTML=ks.map(function(k){return `<div class="lg" id="r${i}L${k==="#"?"0":k}"><h3 class="lh">${k}</h3><div class="rgrid">${gp[k].map(card).join("")}</div></div>`}).join("")}
+  else{az.hidden=true;bg.innerHTML=`<div class="rgrid">${f.map(card).join("")}</div>`}
+  syncAll()}
+function buildRow(i){var s=$("r"+i);if(!s||s.dataset.b)return;s.dataset.b=1;var b=s.querySelector(".rb");b.classList.add("ok");
+  if(isBig(i)){st[i]={sort:"name",sz:0};b.innerHTML=bigShell(i);renderBig(i)}
+  else{b.innerHTML=`<div class="track">${byCat[i].map(card).join("")}</div>`;syncAll()}}
+
+/* ---- banner ---- */
+function bannerHtml(g){return `<div class="bt"><span class="btag">${esc(g.cat)}</span><h1 class="bn">${esc(g.name)}</h1><p class="bm"><b>${fmt(g.gb)}</b> · <b>${g.price} ${CURRENCY}</b></p><div class="bb"><button class="btn" data-add="${g.id}">أضف للهارد</button><button class="btn ghost" data-open="${g.id}">التفاصيل</button></div></div><div class="bimg">${cover(g,"",true)}</div>`}
+function setBanner(g){var L=document.querySelectorAll(".bl");layer=1-layer;L[layer].style.background=bgOf(g);L[layer].classList.add("on");L[1-layer].classList.remove("on");
+  var bc=$("bc");bc.innerHTML=bannerHtml(g);bc.classList.remove("sw");void bc.offsetWidth;bc.classList.add("sw");
+  $("dots").innerHTML=feat.map(function(x,i){return `<i data-f="${i}" class="${x.id===g.id?"on":""}"></i>`}).join("");syncAll()}
+function pickFeat(){var pool=(window.COVERS_BIG?games.filter(function(g){return COVERS_BIG[g.file]}):games).slice(),out=[],c={};
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t}
+  pool.forEach(function(g){if(out.length<8&&(c[g.cat]||0)<2){out.push(g);c[g.cat]=(c[g.cat]||0)+1}});return out}
+function rot(){if(hov||still||!banVis||$("dd").open||$("sd").open||term||document.hidden)return;fi=(fi+1)%feat.length;if(!fi)feat=pickFeat();setBanner(feat[fi])}
+
+/* ---- hard drive / cart ---- */
+function syncAll(){var rem=cap()-used();
+  document.querySelectorAll(".card").forEach(function(c){var id=+c.dataset.id,on=cart.indexOf(id)>-1,b=c.querySelector(".ad");c.classList.toggle("in",on);c.classList.toggle("nofit",!on&&games[id].gb>rem);b.classList.toggle("on",on);b.textContent=on?"✓":"+"});
+  document.querySelectorAll(".btn[data-add],.big[data-add]").forEach(function(b){var id=+b.dataset.add,on=cart.indexOf(id)>-1,fit=games[id].gb<=rem;b.classList.toggle("on",on);b.textContent=on?"✓ في الهارد · إزالة":(fit?"أضف للهارد":"مش هتكفي في الهارد");b.disabled=!on&&!fit})}
+function drive(newId){var u=used(),rem=cap()-u,h=$("hdd");h.classList.toggle("over",rem<0);
+  h.innerHTML=cart.map(function(id){var g=games[id],w=Math.min(100,g.gb/cap()*100);return `<div class="seg${id===newId?" new":""}" data-w="${w}" title="${esc(g.name)}" style="width:${id===newId?0:w}%;background:${bgOf(g)}"></div>`}).join("");
+  var n=h.querySelector(".new");if(n)requestAnimationFrame(function(){requestAnimationFrame(function(){n.style.width=n.getAttribute("data-w")+"%"})});
+  $("dname").textContent=disk<0?"مخصص ("+fmt(cap())+")":dl(disk)+" (فعلي "+fmt(cap())+")";
+  $("dsum").innerHTML=`<span>مستخدم <b>${fmt(u)}</b> من ${fmt(cap())}</span><span>${rem<0?"زيادة":"متبقي"} <b>${fmt(Math.abs(rem))}</b></span>`;
+  $("dk").innerHTML=DISKS.map(function(d){return `<button class="chip" aria-pressed="${d===disk}" data-disk="${d}">${dl(d)}</button>`}).join("")+`<button class="chip" aria-pressed="${disk<0}" data-disk="-1">مخصص</button>`;$("cus").hidden=disk>=0;if(disk<0&&!cus)$("dsum").innerHTML="<span>اكتب المساحة المتاحة على هاردك</span>";
+  $("cl").innerHTML=cart.length?cart.map(function(id){var g=games[id];return `<div class="crow">${cover(g)}<div class="i"><b>${esc(g.name)}</b><small>${fmt(g.gb)} · ${g.price} ${CURRENCY}</small></div><button class="rm" data-rm="${id}">إزالة</button></div>`}).join(""):'<div class="empty">الهارد فاضي. ضيف ألعاب وهتشوفها بتملاه.</div>';
+  var p=cart.reduce(function(s,id){return s+games[id].price},0);$("tSize").textContent=fmt(u);$("tPrice").textContent=p+" "+CURRENCY;$("send").disabled=!cart.length}
+function fly(from,g){if(still||!from)return;var r=from.getBoundingClientRect(),t=$("hdd").getBoundingClientRect(),e=document.createElement("div");
+  e.className="fly";e.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;background:"+bgOf(g);document.body.appendChild(e);
+  requestAnimationFrame(function(){e.style.transform="translate("+(t.left+t.width/2-r.left-r.width/2)+"px,"+(t.top+t.height/2-r.top-r.height/2)+"px) scale(.12)";e.style.opacity=".25"});setTimeout(function(){e.remove()},700)}
+function toggle(id,from){var i=cart.indexOf(id),g=games[id];
+  if(i>-1){cart.splice(i,1);drive()}
+  else{var rem=cap()-used();if(g.gb>rem){toast("مش هتكفي: المتبقي "+fmt(Math.max(0,rem))+" واللعبة "+fmt(g.gb));return}
+    cart.push(id);fly(from,g);drive(id);toast("اتضافت للهارد: "+g.name)}
+  syncAll()}
+
+/* ---- search ---- */
+function drawRes(){$("rc").textContent=rlist.length+" نتيجة";$("rg").innerHTML=rlist.slice(0,rshown).map(card).join("")||'<div class="empty">مفيش نتائج. جرّب اسم تاني.</div>';$("rmore").hidden=rlist.length<=rshown;syncAll()}
+function search(){var t=term.trim().toLowerCase(),on=!!t;$("rows").hidden=on;$("ban").hidden=on;$("stripw").hidden=on;$("res").hidden=!on;
+  if(on){rlist=games.filter(function(g){return g.name.toLowerCase().indexOf(t)>-1});rshown=96;drawRes()}}
+
+/* ---- details dialog ---- */
+function openD(id){var g=games[id];openId=id;var pct=Math.min(100,Math.max(1,g.gb/(cap()||1)*100)),r=games.filter(function(x){return x.cat===g.cat&&x.id!==id}).slice(0,8);
+  $("ddb").innerHTML=`<div class="dh">${cover(g,"",true)}<h2 class="dt">${esc(g.name)}</h2><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div class="db"><div class="bx"><div><b>${fmt(g.gb)}</b><span>الحجم</span></div><div><b>${g.price} ${CURRENCY}</b><span>السعر</span></div><div><b style="font-size:17px">${esc(g.cat)}</b><span>السلسلة</span></div></div>
+  <div><div class="ml"><span>${disk<0?"مساحتها من المساحة المتاحة ("+fmt(cap())+")":"مساحتها على هارد "+dl(disk)+" ("+fmt(cap())+" فعلية)"}</span><span>${cap()?(g.gb/cap()*100).toFixed(1)+"%":"-"}</span></div><div class="mt"><i id="mi"></i></div></div>
+  ${r.length?`<div><h3 class="h3">من نفس السلسلة</h3><div class="rel">${r.map(function(x){return `<button data-open="${x.id}">${cover(x)}<small>${esc(x.name)}</small></button>`}).join("")}</div></div>`:""}
+  <div class="act"><button class="nv" data-nav="1" aria-label="التالية">‹</button><button class="big" data-add="${id}">أضف للهارد</button><button class="nv" data-nav="-1" aria-label="السابقة">›</button></div></div>`;
+  if(!$("dd").open)$("dd").showModal();$("dd").scrollTop=0;syncAll();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){var m=$("mi");if(m)m.style.width=pct+"%"})})}
+function nav(d){var i=games.findIndex(function(g){return g.id===openId});openD(games[(i+d+games.length)%games.length].id)}
+function send(){var u=used(),L=["طلب جديد من موقع Tech Trick"+($("cname").value.trim()?" - الاسم: "+$("cname").value.trim():""),""],p=0;
+  cart.forEach(function(id,i){var g=games[id];p+=g.price;L.push((i+1)+". "+g.name+" | "+fmt(g.gb)+" | "+g.price+" "+CURRENCY)});
+  L.push("","عدد الألعاب: "+cart.length,"الحجم الكلي: "+fmt(u),"السعر الكلي: "+p+" "+CURRENCY,(disk<0?"المساحة المتاحة عند الزبون: "+fmt(cus):"حجم الهارد: "+dl(disk)),"","برجاء تأكيد الطلب.");
+  window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(L.join("\n")),"_blank")}
+
+/* ---- events ---- */
+$("main").onclick=function(e){var t=e.target,a=t.closest("[data-add]");
+  if(a){e.stopPropagation();var c=a.closest(".card");toggle(+a.dataset.add,c&&c.querySelector(".cv"));return}
+  var o=t.closest("[data-open]");if(o){openD(+o.dataset.open);return}
+  var g=t.closest("[data-go]");if(g){goto(+g.dataset.go);return}
+  var ss=t.closest("[data-ss]");if(ss){$("strip").scrollBy({left:+ss.dataset.ss*420,behavior:still?"auto":"smooth"});return}
+  var s=t.closest("[data-sc]");if(s){var tr=s.closest(".rowx").querySelector(".track");tr.scrollBy({left:+s.dataset.sc*tr.clientWidth*.8,behavior:still?"auto":"smooth"});return}
+  var d=t.closest("[data-f]");if(d&&d.tagName==="I"){fi=+d.dataset.f;setBanner(feat[fi]);return}
+  var z=t.closest("[data-az]");if(z){var p=z.dataset.az.split("|"),el=$("r"+p[0]+"L"+(p[1]==="#"?"0":p[1]));if(el)jumpTo(el,58);return}
+  var k=t.closest("[data-sz]");if(k){var i=+k.dataset.i;st[i].sz=+k.dataset.sz;k.parentNode.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===k)});renderBig(i);return}
+  if(t.closest("#rmore")){return}
+  var c2=t.closest(".card");if(c2)openD(+c2.dataset.id)};
+$("main").onchange=function(e){var s=e.target.closest("[data-bs]");if(s){st[+s.dataset.bs].sort=s.value;renderBig(+s.dataset.bs)}};
+$("main").onkeydown=function(e){if(e.key==="Enter"&&e.target.classList.contains("card"))openD(+e.target.dataset.id)};
+$("main").addEventListener("mouseover",function(e){if(!canHover)return;var c=e.target.closest(".rowx .card");if(!c)return;hov=true;clearTimeout(ht);
+  ht=setTimeout(function(){if($("ban").getBoundingClientRect().bottom>60)setBanner(games[+c.dataset.id])},160)});
+$("rows").addEventListener("mouseleave",function(){hov=false;clearTimeout(ht)});
+$("rmore").onclick=function(){rshown+=96;drawRes()};
+$("q").oninput=function(e){term=e.target.value;clearTimeout(sdt);sdt=setTimeout(search,150)};
+$("sbtn").onclick=openS;$("sq").oninput=function(e){drawS(e.target.value)};
+$("sd").onclick=function(e){var t=e.target;if(t===this||t.closest("[data-close]")){this.close();return}var g=t.closest("[data-go]");if(g){this.close();goto(+g.dataset.go)}};
+$("strip").onclick=null;
+$("stripw").addEventListener("click",function(e){if(e.target.closest("#sall"))openS()});
+$("dhead").onclick=function(){if(innerWidth<=900)$("drive").classList.toggle("open")};
+$("drive").onclick=function(e){var r=e.target.closest("[data-rm]");if(r){toggle(+r.dataset.rm);return}var d=e.target.closest("[data-disk]");if(d){disk=+d.dataset.disk;drive();syncAll();if(disk<0)$("cv").focus()}};
+$("dd").onclick=function(e){var t=e.target;if(t===this||t.closest("[data-close]")){this.close();return}
+  var a=t.closest("[data-add]");if(a){toggle(+a.dataset.add);return}
+  var o=t.closest("[data-open]");if(o){openD(+o.dataset.open);return}
+  var n=t.closest("[data-nav]");if(n)nav(+n.dataset.nav)};
+$("send").onclick=send;
+function setCus(){cus=Math.max(0,parseFloat($("cv").value)||0)*(+$("cu").value);drive();syncAll()}
+$("cv").oninput=setCus;$("cu").onchange=setCus;
+function hh(){document.documentElement.style.setProperty("--hh",$("top").offsetHeight+"px")}
+
+/* ---- init ---- */
+$("rows").innerHTML=rowsHtml();
+$("strip").innerHTML='<button class="tile all" id="sall"><span>كل السلاسل ▾</span></button>'+cats.map(function(c,i){return tileHtml(i)}).join("");
+$("st").textContent=games.length+" لعبة · "+fmt(Math.round(games.reduce(function(s,g){return s+g.gb},0)))+" · الجيجا بـ "+PRICE_PER_GB+" "+CURRENCY;
+feat=pickFeat();
+hh();addEventListener("resize",hh);$("logo").addEventListener("load",hh);
+var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){buildRow(+e.target.dataset.i);bio.unobserve(e.target)}})},{rootMargin:"900px 0px"});
+var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var o=document.querySelector("#strip .tile.on");if(o)o.classList.remove("on");
+  var n=document.querySelector('#strip [data-go="'+e.target.dataset.i+'"]');if(n){n.classList.add("on");var s=$("strip"),r=n.getBoundingClientRect(),c=s.getBoundingClientRect();s.scrollBy({left:(r.left+r.width/2)-(c.left+c.width/2)})}})},{rootMargin:"-25% 0px -65% 0px"});
+document.querySelectorAll(".rowx").forEach(function(s){bio.observe(s);spy.observe(s)});
+new IntersectionObserver(function(es){banVis=es[0].isIntersecting}).observe($("ban"));
+setBanner(feat[0]);drive();syncAll();setInterval(rot,6500);
+</script>
+</body>
+</html>

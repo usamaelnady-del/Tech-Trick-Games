@@ -1,0 +1,6 @@
+/covers/*
+  Cache-Control: public, max-age=86400
+/logo.png
+  Cache-Control: public, max-age=86400
+/index.html
+  Cache-Control: no-cache

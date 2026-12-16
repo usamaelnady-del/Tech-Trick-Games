@@ -5,6 +5,7 @@
 <title>Tech Trick | متجر الألعاب</title>
 <meta name="claude:search" content="Tech Trick: متجر ألعاب بتصميم لانشر داكن. شريط سلاسل بصور، بانر كبير، صفوف أفقية لكل سلسلة، قسم ألعاب متنوعة بترتيب أبجدي وفلتر حجم، وهارد مرسوم يمتلئ بأغلفة الألعاب حسب مساحة هاردك، ثم إرسال الطلب على واتساب.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap">
 <style>
@@ -155,6 +156,9 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}
 #sq{background:var(--p2);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .sgrid .tile{width:auto;height:92px}
+/* back to top */
+.totop{position:fixed;right:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:25;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;line-height:1;box-shadow:0 8px 24px rgba(229,72,77,.45);opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .25s,transform .25s,background .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:#f05a5f}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:.35}}
@@ -164,6 +168,7 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}
  .drive{position:fixed;inset:auto 0 0 0;max-height:88vh;border-radius:18px 18px 0 0;z-index:30;transform:translateY(calc(100% - 146px));transition:transform .4s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px);border-bottom:0}
  .drive.open{transform:none}.dhead{cursor:pointer}
  .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+ .totop{bottom:calc(162px + env(safe-area-inset-bottom,0px));right:14px;width:46px;height:46px}
  #st,.bimg{display:none}.logo{height:54px}.in{gap:10px;padding:6px 12px}.sbtn{padding:9px 14px}.tile{width:118px;height:72px}
  .card{width:200px}.cv{font-size:22px}.sz{font-size:13.5px;padding:1px 9px 2px}.nm{font-size:14px}.bc{padding:18px}.rgrid{grid-template-columns:repeat(2,1fr);gap:10px}
 }
@@ -200,6 +205,7 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}
   </aside>
 </div>
 
+<button class="totop" id="totop" aria-label="العودة لأول الصفحة">↑</button>
 <div class="toast" id="toast" role="status"></div>
 <dialog id="dd"><div id="ddb"></div></dialog>
 <dialog id="sd"><div class="ch"><h2>كل السلاسل</h2><button class="x cx" data-close aria-label="إغلاق">×</button></div><div class="sdb"><input type="search" id="sq" placeholder="ابحث عن سلسلة..." aria-label="ابحث عن سلسلة"><div class="sgrid" id="sg"></div></div></dialog>
@@ -352,6 +358,9 @@ $("strip").innerHTML='<button class="tile all" id="sall"><span>كل السلاس
 $("st").textContent=games.length+" لعبة · "+fmt(Math.round(games.reduce(function(s,g){return s+g.gb},0)))+" · الجيجا بـ "+PRICE_PER_GB+" "+CURRENCY;
 feat=pickFeat();
 hh();addEventListener("resize",hh);$("logo").addEventListener("load",hh);
+var tb=$("totop");function topBtn(){tb.classList.toggle("show",scrollY>700)}
+function toTop(){window.scrollTo({top:0,behavior:still?"auto":"smooth"})}
+addEventListener("scroll",topBtn,{passive:true});topBtn();tb.onclick=toTop;$("logo").style.cursor="pointer";$("logo").onclick=toTop;
 var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){buildRow(+e.target.dataset.i);bio.unobserve(e.target)}})},{rootMargin:"900px 0px"});
 var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var o=document.querySelector("#strip .tile.on");if(o)o.classList.remove("on");
   var n=document.querySelector('#strip [data-go="'+e.target.dataset.i+'"]');if(n){n.classList.add("on");var s=$("strip"),r=n.getBoundingClientRect(),c=s.getBoundingClientRect();s.scrollBy({left:(r.left+r.width/2)-(c.left+c.width/2)})}})},{rootMargin:"-25% 0px -65% 0px"});
